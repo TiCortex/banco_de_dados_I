@@ -1,0 +1,71 @@
+Microsoft Windows [versão 10.0.26100.2894]
+(c) Microsoft Corporation. Todos os direitos reservados.
+
+C:\Users\CAMARGO>cd C:\xampp\htdoc\cru
+O sistema não pode encontrar o caminho especificado.
+
+C:\Users\CAMARGO>cd C:\xampp\htdoc\crud
+O sistema não pode encontrar o caminho especificado.
+
+C:\Users\CAMARGO>CD C\xampp\mysql\bin
+O sistema não pode encontrar o caminho especificado.
+
+C:\Users\CAMARGO>CD C:\xampp\mysql\bin
+
+C:\xampp\mysql\bin>mysql -u root
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 8
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> create database crud;
+Query OK, 1 row affected (0.002 sec)
+
+MariaDB [(none)]> use crud
+Database changed
+MariaDB [crud]> create table funcionario (id INT AUTO_INCREMENT NOT NULL PRIMARY KEY, funcionarioname VARCHAR(30), cargoVARCHAR(30), qtde_horas INT, vlr_horas FLOAT(6.2));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '(30), qtde_horas INT, vlr_horas FLOAT(6.2))' at line 1
+MariaDB [crud]> create table funcionario (id INT AUTO_INCREMENT NOT NULL PRIMARY KEY, funcionarioname VARCHAR(30), cargo VARCHAR(30), qtde_horas INT, vlr_horas FLOAT(6.2));
+Query OK, 0 rows affected (0.032 sec)
+
+MariaDB [crud]> desc funcionario
+    -> ;
++-----------------+-------------+------+-----+---------+----------------+
+| Field           | Type        | Null | Key | Default | Extra          |
++-----------------+-------------+------+-----+---------+----------------+
+| id              | int(11)     | NO   | PRI | NULL    | auto_increment |
+| funcionarioname | varchar(30) | YES  |     | NULL    |                |
+| cargo           | varchar(30) | YES  |     | NULL    |                |
+| qtde_horas      | int(11)     | YES  |     | NULL    |                |
+| vlr_horas       | float       | YES  |     | NULL    |                |
++-----------------+-------------+------+-----+---------+----------------+
+5 rows in set (0.014 sec)
+
+MariaDB [crud]> select * from funcionario;
++----+-----------------+---------------------------+------------+-----------+
+| id | funcionarioname | cargo                     | qtde_horas | vlr_horas |
++----+-----------------+---------------------------+------------+-----------+
+|  1 | Juliana         | Professora                |         88 |        25 |
+|  2 | Renan           | Assistente Administrativo |         33 |        14 |
+|  4 | josé            | vendedor                  |        120 |        30 |
++----+-----------------+---------------------------+------------+-----------+
+3 rows in set (0.000 sec)
+
+MariaDB [crud]> insert into funcionario (vlr_horas) values (10.5);
+Query OK, 1 row affected (0.015 sec)
+
+MariaDB [crud]> select * from funcionario;
++----+-----------------+---------------------------+------------+-----------+
+| id | funcionarioname | cargo                     | qtde_horas | vlr_horas |
++----+-----------------+---------------------------+------------+-----------+
+|  1 | Juliana         | Professora                |         88 |        25 |
+|  2 | Renan           | Assistente Administrativo |         33 |        14 |
+|  4 | josé            | vendedor                  |        120 |        30 |
+|  5 | NULL            | NULL                      |       NULL |      10.5 |
++----+-----------------+---------------------------+------------+-----------+
+4 rows in set (0.000 sec)
+
+MariaDB [crud]>
