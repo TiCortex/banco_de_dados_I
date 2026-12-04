@@ -12,6 +12,7 @@ table {
     background-color: #dbdbdb;
     color: #334155;
     font-size: 14px;
+    border: #b8b8b8;
 }
 
 h1 {
@@ -70,4 +71,10 @@ input[type="text"] {
   width: 10px;             
   height: 10px;
   object-fit: contain;      
+}
+
+th{
+    background-color: #1e293b;
+    color: #dbdbdb;
+    border: none;
 }
