@@ -1,0 +1,73 @@
+body {
+    background-color: #1e293b;
+    font-family: "Montserrat ", sans-serif;
+    color: #dbdbdb;
+    padding: 40px 20px;
+}
+
+table {
+    border: none;
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #dbdbdb;
+    color: #334155;
+    font-size: 14px;
+}
+
+h1 {
+    font-family: "Montserrat ", sans-serif;
+    color: #dbdbdb;
+}
+
+input[type="submit"], input[type="reset"] {
+    margin-top: 20px;
+    margin-right: 20px;
+    margin-left: 20px;
+    padding: 10px 20px;
+    background-color: #6b85a8;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 05px;
+    font-family: "Montserrat ", sans-serif;
+    font-size: 18px;
+}
+
+input[type="text"] {
+    margin-top: 20px;
+    margin-right: 20px;
+    margin-left: 20px;
+    padding: 10px 20px;
+    background-color: #334155;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 05px;
+    font-family: "Montserrat ", sans-serif;
+    font-size: 18px;
+}
+
+.rotulo-campo {
+    font-family: "Montserrat ", sans-serif;
+    color: #dbdbdb;
+    font-size: 18px;
+    font-weight: Medium;
+}
+
+.btn-imagem {
+  display: inline-flex;
+  align-items: center;      
+  justify-content: center;  
+  gap: 8px;                 
+  padding: 10px 16px;
+  cursor: pointer;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: #f8f9fa;
+}
+
+.btn-imagem img {
+  width: 10px;             
+  height: 10px;
+  object-fit: contain;      
+}

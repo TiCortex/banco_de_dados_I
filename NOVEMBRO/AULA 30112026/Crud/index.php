@@ -62,9 +62,9 @@ if (isset($_REQUEST["act"]) && $_REQUEST["act"] == "upd" && $id != "") {
         if ($stmt->execute()) {
             $rs = $stmt->fetch(PDO::FETCH_OBJ);
             $id = $rs->id;
-            $funcionarioname = $rs->$funcionarioname;
+            $funcionarioname = $rs->funcionarioname;
             $cargo = $rs->cargo;
-            $qtde_horas = $rs->$qtde_horas;
+            $qtde_horas = $rs->qtde_horas;
             $vlr_horas = $rs->vlr_horas;
         } else {
             throw new PDOException("Erro: Não foi possível executar a declaração sql");
@@ -93,6 +93,10 @@ if (isset($_REQUEST["act"]) && $_REQUEST["act"] == "del" && $id != "") {
 <!DOCTYPE html>
     <html>
         <head>
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+            <link href="https://fonts.googleapis.com/css2?family=Paytone+One&display=swap" rel="stylesheet">
+            <link rel="stylesheet" href="estilo.css">
             <meta charset="UTF-8">
             <title>Registro de Funcionários</title>
         </head>
@@ -103,7 +107,7 @@ if (isset($_REQUEST["act"]) && $_REQUEST["act"] == "del" && $id != "") {
 
 
             <form action="?act=save" method="POST" name="form1" >
-                <h1>Registro de formulários</h1>
+                <h1>Registro de Formulários</h1>
                 <hr>
                 <input type="hidden" name="id" <?php
                  
@@ -112,7 +116,7 @@ if (isset($_REQUEST["act"]) && $_REQUEST["act"] == "del" && $id != "") {
                     echo "value=\"{$id}\"";
                 }
                 ?> />
-                Funcionário:
+               <label for="funcionarioname" class="rotulo-campo">Funcionário:</label>
                <input type="text" name="funcionarioname" <?php
  
 
@@ -120,7 +124,7 @@ if (isset($_REQUEST["act"]) && $_REQUEST["act"] == "del" && $id != "") {
                    echo "value=\"{$funcionarioname}\"";
                }
                ?> />
-               Cargo:
+               <label for="cargo" class="rotulo-campo">Cargo:</label>
                <input type="text" name="cargo" <?php
  
 
@@ -128,7 +132,7 @@ if (isset($_REQUEST["act"]) && $_REQUEST["act"] == "del" && $id != "") {
                    echo "value=\"{$cargo}\"";
                }
                ?> />
-               Qtde. Horas:
+               <label for="qtde_horas" class="rotulo-campo">Qtde. Horas:</label>
                
                <input type="text" name="qtde_horas" <?php
 
@@ -136,7 +140,7 @@ if (isset($_REQUEST["act"]) && $_REQUEST["act"] == "del" && $id != "") {
                    echo "value=\"{$qtde_horas}\"";
                }
                ?> />
-               Vlr. Horas:
+               <label for="vlr_horas" class="rotulo-campo">Vlr. Horas:</label>
                <input type="text" name="vlr_horas" <?php
 
 
@@ -163,9 +167,9 @@ try {
     if ($stmt->execute()) {
         while ($rs = $stmt->fetch(PDO::FETCH_OBJ)) {
             echo "<tr>";
-            echo "<td>".$rs->funcionarioname."</td><td>".$rs->cargo."</td><td>".$rs->qtde_horas."</td><td>".$rs->vlr_horas."</td><td><center><a href=\"?act=upd&id=".$rs->id."\">[Alterar]</a>"
+            echo "<td>".$rs->funcionarioname."</td><td>".$rs->cargo."</td><td>".$rs->qtde_horas."</td><td>".$rs->vlr_horas."</td><td><center><a href=\"?act=upd&id=".$rs->id."\" 'class='btn-imagem' title='alterar'><img src='editar.png' alt='Editar'></a>"
                 ."&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
-                ."<a href=\"?act=del&id=".$rs->id."\">[Excluir]</a></center></td>";
+                ."<a href=\"?act=del&id=".$rs->id."\" 'class='btn-imagem' title='excluir'><img src='excluir.png' alt='Excluir'></a></center></td>";
             echo "</tr>";
         }
     } else {

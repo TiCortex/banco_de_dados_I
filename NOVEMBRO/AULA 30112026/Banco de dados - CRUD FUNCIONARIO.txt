@@ -1,15 +1,6 @@
 Microsoft Windows [versão 10.0.26100.2894]
 (c) Microsoft Corporation. Todos os direitos reservados.
 
-C:\Users\CAMARGO>cd C:\xampp\htdoc\cru
-O sistema não pode encontrar o caminho especificado.
-
-C:\Users\CAMARGO>cd C:\xampp\htdoc\crud
-O sistema não pode encontrar o caminho especificado.
-
-C:\Users\CAMARGO>CD C\xampp\mysql\bin
-O sistema não pode encontrar o caminho especificado.
-
 C:\Users\CAMARGO>CD C:\xampp\mysql\bin
 
 C:\xampp\mysql\bin>mysql -u root
@@ -26,13 +17,11 @@ Query OK, 1 row affected (0.002 sec)
 
 MariaDB [(none)]> use crud
 Database changed
-MariaDB [crud]> create table funcionario (id INT AUTO_INCREMENT NOT NULL PRIMARY KEY, funcionarioname VARCHAR(30), cargoVARCHAR(30), qtde_horas INT, vlr_horas FLOAT(6.2));
-ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '(30), qtde_horas INT, vlr_horas FLOAT(6.2))' at line 1
+
 MariaDB [crud]> create table funcionario (id INT AUTO_INCREMENT NOT NULL PRIMARY KEY, funcionarioname VARCHAR(30), cargo VARCHAR(30), qtde_horas INT, vlr_horas FLOAT(6.2));
 Query OK, 0 rows affected (0.032 sec)
 
-MariaDB [crud]> desc funcionario
-    -> ;
+MariaDB [crud]> desc funcionario;
 +-----------------+-------------+------+-----+---------+----------------+
 | Field           | Type        | Null | Key | Default | Extra          |
 +-----------------+-------------+------+-----+---------+----------------+
